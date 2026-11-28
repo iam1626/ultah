@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selamat Ulang Tahun 🌸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = {
+  theme: { extend: {
+    colors: { blush:'#FFF4F7', petal:'#F6B3C8', rose:'#D6416F', berry:'#4A1730', leaf:'#5F8F6E' },
+    fontFamily: { display:['Fraunces','Georgia','serif'], sans:['"DM Sans"','system-ui','sans-serif'] }
+  } }
+}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background:#FFF4F7; color:#4A1730; }
+  .petal { transform-origin:100px 100px; transform:rotate(var(--r)) scale(1); animation:bloom 1.1s cubic-bezier(.2,.9,.3,1.2) both; }
+  @keyframes bloom { from { transform:rotate(var(--r)) scale(0); opacity:0; } to { transform:rotate(var(--r)) scale(1); opacity:1; } }
+  .core { transform-origin:100px 100px; animation:pop .6s 1.5s cubic-bezier(.2,.9,.3,1.4) both; }
+  @keyframes pop { from { transform:scale(0); } to { transform:scale(1); } }
+  .fall { position:fixed; top:-5vh; z-index:60; pointer-events:none; border-radius:100% 0 100% 0; animation:fall linear forwards; }
+  @keyframes fall { to { transform:translate3d(var(--dx),110vh,0) rotate(var(--rot)); opacity:.9; } }
+  .polaroid:nth-child(odd) { transform:rotate(-1.8deg); }
+  .polaroid:nth-child(even) { transform:rotate(1.6deg); }
+  .reveal { display:grid; grid-template-rows:0fr; transition:grid-template-rows .7s ease; }
+  .reveal.open { grid-template-rows:1fr; }
+  .reveal > div { overflow:hidden; }
+  :focus-visible { outline:3px solid #D6416F; outline-offset:3px; }
+  @media (prefers-reduced-motion: reduce) {
+    .petal, .core { animation:none; }
+    html { scroll-behavior:auto; }
+    .reveal { transition:none; }
+  }
+</style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+
+<!-- Bunga dekorasi (dipakai ulang) -->
+<svg width="0" height="0" class="absolute" aria-hidden="true"><defs><symbol id="fl" viewBox="0 0 200 200">
+  <g id="fl-g"></g>
+</symbol></defs></svg>
+
+<!-- HERO -->
+<header class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 py-16">
+  <svg class="absolute -top-10 -left-14 w-52 opacity-30 rotate-12" aria-hidden="true"><use href="#fl"/></svg>
+  <svg class="absolute top-1/3 -right-16 w-60 opacity-25 -rotate-12" aria-hidden="true"><use href="#fl"/></svg>
+  <svg class="absolute bottom-6 left-6 w-24 opacity-40" aria-hidden="true"><use href="#fl"/></svg>
+
+  <svg id="hero-flower" viewBox="0 0 200 200" class="w-64 sm:w-80 drop-shadow-[0_14px_24px_rgba(214,65,111,.25)]" role="img" aria-label="Bunga merah muda yang sedang mekar"></svg>
+
+  <h1 class="font-display italic font-normal text-4xl sm:text-6xl leading-tight mt-6">
+    Selamat ulang tahun,<br>
+    <span id="nama" class="text-rose font-semibold"></span>
+  </h1>
+  <p class="mt-5 max-w-md text-lg text-berry/80">Satu halaman kecil, dibuat khusus buat kamu di hari yang spesial ini.</p>
+  <a href="#surat" class="mt-10 inline-flex items-center gap-2 rounded-full bg-rose text-white px-7 py-3 font-medium shadow-lg shadow-rose/30 hover:bg-berry transition-colors">
+    Baca dulu ya
+  </a>
+</header>
+
+<!-- SURAT -->
+<section id="surat" class="px-6 py-20">
+  <div class="mx-auto max-w-xl bg-white rounded-3xl px-8 py-10 sm:px-12 sm:py-14 shadow-[0_20px_50px_-20px_rgba(214,65,111,.35)] border border-petal/50">
+    <h2 class="font-display italic text-3xl sm:text-4xl">Buat kamu,</h2>
+    <div class="mt-6 space-y-4 text-lg leading-relaxed text-berry/90">
+      <p>Hari ini kamu nambah satu tahun lagi, dan aku makin bersyukur bisa jadi bagian dari cerita kamu.</p>
+      <p>Makasih ya sudah sabar, sudah selalu ada, dan sudah bikin hari-hariku jauh lebih berwarna. Semoga tahun ini kamu dikelilingi hal-hal baik, sehat terus, dan semua yang kamu doakan satu per satu terwujud.</p>
+      <p>Aku nggak jago merangkai kata, jadi aku bikin ini aja. Semoga kamu suka.</p>
+    </div>
+    <p class="mt-8 font-display italic text-xl text-rose">Dari aku, <span id="dari"></span></p>
+  </div>
+</section>
+
+<!-- GALERI -->
+<section class="px-6 py-20">
+  <div class="mx-auto max-w-5xl">
+    <h2 class="font-display italic text-3xl sm:text-5xl text-center">Potongan cerita kita</h2>
+    <div class="mt-14 grid grid-cols-2 md:grid-cols-3 gap-5 sm:gap-8">
+      <figure class="polaroid bg-white p-3 pb-5 shadow-lg shadow-rose/10 rounded-sm">
+        <img data-n="1" src="41073b34-72cd-4344-8f80-4451c9ea8aeb.png" alt="Foto 1" class="w-full aspect-[4/5] object-cover">
+        <figcaption class="mt-3 text-center font-display italic">Love u somuch</figcaption>
+      </figure>
+      <figure class="polaroid bg-white p-3 pb-5 shadow-lg shadow-rose/10 rounded-sm md:mt-10">
+        <img data-n="2" src="8458147b-9975-445c-9cf4-803e77e58290.png" alt="Foto 2" class="w-full aspect-square object-cover">
+        
+      </figure>
+      <figure class="polaroid bg-white p-3 pb-5 shadow-lg shadow-rose/10 rounded-sm">
+        <img data-n="3" src="b0b62d2f-674c-4113-ae3a-610e56a703f8.png" alt="Foto 3" class="w-full aspect-[4/5] object-cover">
+        
+      </figure>
+      <figure class="polaroid bg-white p-3 pb-5 shadow-lg shadow-rose/10 rounded-sm md:-mt-6">
+        <img data-n="4" src="d7175904-024a-499c-ba8e-4ac7fb28e279.png" alt="Foto 4" class="w-full aspect-square object-cover">
+        
+      </figure>
+      <figure class="polaroid bg-white p-3 pb-5 shadow-lg shadow-rose/10 rounded-sm md:mt-4">
+        <img data-n="5" src="e6b6a463-2428-46a0-9a1e-6d1d19dcaa66.png" alt="Foto 5" class="w-full aspect-[4/5] object-cover">
+        
+      </figure>
+      
+    </div>
+  </div>
+</section>
+
+<!-- ALASAN -->
+<section class="px-6 py-20">
+  <div class="mx-auto max-w-xl">
+    <h2 class="font-display italic text-3xl sm:text-5xl text-center">Alasan aku sayang kamu</h2>
+    <ul class="mt-12 space-y-6 text-lg">
+      <li class="flex gap-4"><svg class="w-8 h-8 shrink-0 mt-0.5" aria-hidden="true"><use href="#fl"/></svg><span>Kamu selalu bisa bikin aku ketawa, bahkan di hari yang berat.</span></li>
+      <li class="flex gap-4"><svg class="w-8 h-8 shrink-0 mt-0.5" aria-hidden="true"><use href="#fl"/></svg><span>Kamu peduli sama hal-hal kecil yang orang lain nggak sadar.</span></li>
+      <li class="flex gap-4"><svg class="w-8 h-8 shrink-0 mt-0.5" aria-hidden="true"><use href="#fl"/></svg><span>Kamu jadi diri sendiri, dan itu yang bikin kamu spesial.</span></li>
+      <li class="flex gap-4"><svg class="w-8 h-8 shrink-0 mt-0.5" aria-hidden="true"><use href="#fl"/></svg><span>Di dekat kamu, semuanya terasa tenang dan pulang.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- KADO -->
+<section class="px-6 py-24 text-center">
+  <h2 class="font-display italic text-3xl sm:text-5xl">Satu hal lagi</h2>
+  <p class="mt-3 text-berry/70">Ada kado kecil di bawah ini.</p>
+  <button id="btn-kado" type="button" aria-expanded="false" aria-controls="kado"
+    class="mt-8 rounded-full bg-rose text-white px-8 py-4 text-lg font-medium shadow-lg shadow-rose/30 hover:bg-berry transition-colors">
+    Buka kado
+  </button>
+  <div id="kado" class="reveal mx-auto max-w-xl mt-10"><div>
+    <div class="bg-white rounded-3xl border border-petal/60 px-8 py-10 shadow-[0_20px_50px_-20px_rgba(214,65,111,.35)]">
+      <svg class="w-20 mx-auto" aria-hidden="true"><use href="#fl"/></svg>
+      <p class="font-display italic text-2xl sm:text-3xl mt-4">Semoga setiap harimu mekar seindah bunga.</p>
+      <p class="mt-4 text-berry/80">Selamat ulang tahun, aku sayang kamu. Ayo kita rayakan, kamu mau makan apa hari ini?</p>
+    </div>
+  </div></div>
+</section>
+
+<footer class="px-6 pb-12 text-center text-sm text-berry/60">Dibuat dengan sayang 🌸</footer>
+
+<script>
+  // ====== UBAH DI SINI ======
+  const CONFIG = { nama: "Sayang", dari: "Ilham" };
+  // ==========================
+
+  document.getElementById('nama').textContent = CONFIG.nama;
+  document.getElementById('dari').textContent = CONFIG.dari;
+
+  // Gambar bunga
+  const NS = 'http://www.w3.org/2000/svg';
+  function petals(animated){
+    let s = '';
+    for (let i = 0; i < 8; i++) s += `<ellipse class="${animated?'petal':''}" cx="100" cy="54" rx="21" ry="42" fill="#F6B3C8" style="--r:${i*45}deg;animation-delay:${i*90}ms" transform="${animated?'':'rotate('+i*45+' 100 100)'}"/>`;
+    for (let i = 0; i < 8; i++) s += `<ellipse class="${animated?'petal':''}" cx="100" cy="68" rx="15" ry="30" fill="#EE86A9" style="--r:${i*45+22.5}deg;animation-delay:${900+i*70}ms" transform="${animated?'':'rotate('+(i*45+22.5)+' 100 100)'}"/>`;
+    s += `<g class="${animated?'core':''}"><circle cx="100" cy="100" r="16" fill="#FFD66B"/><circle cx="100" cy="100" r="7" fill="#F5B83D"/></g>`;
+    return s;
+  }
+  document.getElementById('hero-flower').innerHTML = petals(true);
+  document.getElementById('fl-g').innerHTML = petals(false);
+
+  // Foto placeholder otomatis kalau file belum ada
+  function ph(n){
+    const svg = `<svg xmlns="${NS}" width="600" height="750" viewBox="0 0 600 750"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE3EB"/><stop offset="1" stop-color="#F6B3C8"/></linearGradient></defs><rect width="600" height="750" fill="url(#g)"/><text x="300" y="385" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="44" fill="#D6416F">Foto ${n}</text></svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+  document.querySelectorAll('img[data-n]').forEach(img => {
+    const fallback = () => { img.onerror = null; img.src = ph(img.dataset.n); };
+    img.onerror = fallback;
+    if (img.complete && img.naturalWidth === 0) fallback();
+  });
+
+  // Kado + kelopak jatuh
+  const btn = document.getElementById('btn-kado');
+  const kado = document.getElementById('kado');
+  btn.addEventListener('click', () => {
+    const open = kado.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+    btn.textContent = open ? 'Tutup kado' : 'Buka kado';
+    if (!open || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    kado.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const colors = ['#F6B3C8', '#EE86A9', '#FFD0DD', '#D6416F'];
+    for (let i = 0; i < 45; i++) {
+      const p = document.createElement('span');
+      const size = 10 + Math.random() * 14;
+      p.className = 'fall';
+      p.style.cssText = `left:${Math.random()*100}vw;width:${size}px;height:${size*1.3}px;background:${colors[i%4]};--dx:${(Math.random()-.5)*160}px;--rot:${Math.random()*720}deg;animation-duration:${3.5+Math.random()*3}s;animation-delay:${Math.random()*1.2}s`;
+      document.body.appendChild(p);
+      p.addEventListener('animationend', () => p.remove());
+    }
+  });
+</script>
+</body>
+</html>
